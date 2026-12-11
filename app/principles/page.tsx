@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BHAVANA } from "@/lib/principles/bhavana-angadi";
 
 export const metadata: Metadata = {
   title: "Stated Principles -- What Remarkable People Stand For",
@@ -28,6 +29,21 @@ export const metadata: Metadata = {
 // ── DATA ──────────────────────────────────────────────────────────────────────
 // Ordered latest first -- newest issue always leads.
 const published = [
+  // Shown only after the featured person has approved the page (see lib/principles/bhavana-angadi.ts).
+  ...(BHAVANA.approved
+    ? [{
+        slug: BHAVANA.slug,
+        name: BHAVANA.name,
+        role: "Founder, Kraanthi \u00b7 Author, Only Peace \u00b7 Climate Action Advocate",
+        issue: BHAVANA.issue,
+        date: BHAVANA.date,
+        photo: BHAVANA.portrait,
+        tagline: "Let\u2019s lead by example, making eco-friendly choices our default.",
+        tags: BHAVANA.tags.slice(0, 3),
+        readTime: BHAVANA.readTime,
+        principleCount: BHAVANA.principles.length,
+      }]
+    : []),
   {
     slug:     "justice-subodh-shah",
     name:     "Justice Subodh G. Shah",

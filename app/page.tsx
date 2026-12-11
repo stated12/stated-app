@@ -6,6 +6,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CommitmentFeed from "@/components/CommitmentFeed";
+import { LATEST_PRINCIPLES } from "@/lib/principles/latest";
 
 const howSteps = [
   { num: "01", icon: "📝", name: "Commit",   desc: "Post what you're going to do - publicly. Your word, your name, your timestamp. On record forever." },
@@ -153,6 +154,31 @@ export default function HomePage() {
             <input type="text" name="q" placeholder="Search commitments, people..." className="flex-1 min-w-0 px-4 sm:px-5 py-3.5 text-gray-900 text-sm outline-none placeholder-gray-400 bg-transparent" />
             <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 sm:px-6 transition-colors shrink-0">Search</button>
           </form>
+        </div>
+      </section>
+
+      {/* ── LATEST STATED PRINCIPLES ───────────────────────────────────── */}
+      <section className="bg-white border-y border-gray-100 py-12 sm:py-16 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Stated Principles</p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">What remarkable people stand for</h2>
+            </div>
+            <Link href="/principles" className="text-sm font-semibold text-blue-600 hover:underline shrink-0">All features →</Link>
+          </div>
+          <div className="-mx-4 sm:mx-0 px-4 sm:px-0 flex gap-4 overflow-x-auto snap-x pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible">
+            {LATEST_PRINCIPLES.slice(0, 4).map((p) => (
+              <Link key={p.slug} href={`/principles/${p.slug}`} className="w-64 sm:w-auto shrink-0 snap-start rounded-2xl border border-gray-200 bg-white overflow-hidden hover:shadow-md transition">
+                <Image src={p.photo} alt={p.name} width={400} height={400} className="h-44 w-full object-cover object-top" />
+                <div className="p-4">
+                  <p className="font-semibold text-gray-900 leading-snug">{p.name}</p>
+                  <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{p.role}</p>
+                  <p className="text-sm italic text-gray-700 mt-2 line-clamp-3">&ldquo;{p.tagline}&rdquo;</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
