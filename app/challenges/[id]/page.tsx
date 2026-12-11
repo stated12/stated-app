@@ -99,13 +99,13 @@ export default async function ChallengePage({ params }: { params: Promise<{ id: 
   if (challenge.posted_by_type === "company" && challenge.company_id) {
     const { data: companyData, error: companyErr } = await supabase
       .from("companies")
-      .select("id, name")
+      .select("id, name, username")
       .eq("id", challenge.company_id)
       .maybeSingle();
     if (companyErr) console.error("Poster company fetch error:", companyErr);
     if (companyData) {
       posterName = (companyData as any).name || posterName;
-      posterSlug = `/company/${(companyData as any).id}`;
+      posterSlug = (companyData as any).username ? `/c/${(companyData as any).username}` : "/explore/companies";
     }
   } else {
     const { data: profileData, error: profileErr } = await supabase
@@ -310,13 +310,28 @@ export default async function ChallengePage({ params }: { params: Promise<{ id: 
                   ✓ You have submitted
                 </div>
               ) : !session ? (
-                <Link
-                  href={`/login?redirect=/challenges/${challenge.id}`}
-                  className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-3.5 rounded-xl transition-all no-underline"
+                <div className="flex flex-col gap-2">
+                  <Link
+                    href={`/login?redirect=/challenges/${challenge.id}`}
+                    className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-3.5 rounded-xl transition-all no-underline"
+                  >
+                    Log in to apply
+                  </Link>
+                  <Link
+                    href={`/signup?redirect=/challenges/${challenge.id}`}
+                    className="w-full flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-800 text-sm font-semibold py-3.5 rounded-xl border border-gray-300 transition-all no-underline"
+                  >
+                    New here? Create a free account
+                  </Link>
+                </div>
+              ) : (
+                <a
+                  href="#submit"
+                  className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-3.5 rounded-xl transition-all no-underline shadow-md shadow-blue-100"
                 >
-                  Sign in to respond
-                </Link>
-              ) : null}
+                  Apply now ↓
+                </a>
+              )}
             </div>
 
             {/* Share */}
@@ -366,7 +381,7 @@ export default async function ChallengePage({ params }: { params: Promise<{ id: 
 
         {/* SUBMIT FORM — only show if logged in, not owner, not already submitted, challenge active */}
         {session && !isOwner && !alreadySubmitted && challenge.status === "active" && (
-          <div className="mt-8" id="submit">
+          <div className="mt-8 scroll-mt-20" id="submit">
             <ChallengeSubmitForm
               challengeId={challenge.id}
               requireText={challenge.require_text}

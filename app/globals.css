@@ -108,3 +108,13 @@ body {
     transparent 75%
   );
 }
+
+/* =========================
+   Makeover polish (Dec 2026)
+========================= */
+html { scroll-behavior: smooth; }
+::selection { background: #dbeafe; color: #1e3a8a; }
+:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { text-wrap: balance; }
+img { image-rendering: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

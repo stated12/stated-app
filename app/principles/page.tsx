@@ -539,15 +539,11 @@ export default function PrinciplesIndexPage() {
             >
               <div className="grid md:grid-cols-[280px_1fr]">
 
-                {/* Photo */}
-                <div className="relative overflow-hidden bg-stone-100" style={{ minHeight: 280 }}>
-                  <Image
-                    src={f.photo}
-                    alt={f.name}
-                    fill
-                    className="object-cover"
-                    style={{ objectPosition: "center 20%" }}
-                  />
+                {/* Photo (portraits are circular, so show them as a circle, never cropped) */}
+                <div className="relative flex items-center justify-center bg-gradient-to-br from-stone-100 to-amber-50 p-8" style={{ minHeight: 280 }}>
+                  <div className="relative h-52 w-52 overflow-hidden rounded-full bg-white shadow-lg ring-4 ring-white">
+                    <Image src={f.photo} alt={f.name} fill sizes="208px" className="object-cover" />
+                  </div>
                   <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-white border border-amber-200 text-amber-700 px-3 py-1 rounded-full shadow-sm">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block" />
                     <span className="mono text-xs tracking-wider uppercase">Issue {f.issue}</span>

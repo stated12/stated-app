@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
     // ── Fetch submitter profile for notification ───────────────────────────
     const { data: submitterProfile } = await supabase
       .from("profiles")
-      .select("full_name, username")
+      .select("display_name, username")
       .eq("id", session.user.id)
       .single();
 
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ── Send notifications — fire and forget ───────────────────────────────
-    const submitterName  = submitterProfile?.full_name || submitterProfile?.username || "Someone";
+    const submitterName  = submitterProfile?.display_name || submitterProfile?.username || "Someone";
     const submitterEmail = session.user.email || "";
     const newCount       = (challenge.submission_count || 0) + 1;
 
@@ -166,6 +166,19 @@ export async function POST(req: NextRequest) {
         }),
       }
     ).catch(err => console.error("Notify email error:", err));
+
+    // Keep the public counter in step with reality (idempotent; harmless if a DB trigger already does this).
+    try {
+      const { count } = await supabase
+        .from("challenge_submissions")
+        .select("id", { count: "exact", head: true })
+        .eq("challenge_id", challenge_id);
+      if (typeof count === "number") {
+        await supabase.from("challenges").update({ submission_count: count }).eq("id", challenge_id);
+      }
+    } catch (e) {
+      console.error("Submission count sync failed:", e);
+    }
 
     return NextResponse.json({ success: true, submission_id: submission.id });
 

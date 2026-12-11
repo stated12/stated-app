@@ -2,10 +2,10 @@
 
 export const dynamic = "force-dynamic";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CommitmentFeed from "@/components/CommitmentFeed";
+import SiteHeader from "@/components/SiteHeader";
 import { LATEST_PRINCIPLES } from "@/lib/principles/latest";
 
 const howSteps = [
@@ -42,73 +42,14 @@ const challengeTypes = [
   { icon: "🎓", title: "Grant & Fellowship", for: "Institutions & Accelerators", desc: "Accelerators and grant bodies post selection challenges. The best execution wins the seat - not the best essay.",  href: "/challenges?type=grant",           top: "from-violet-600 to-amber-400",  bg: "bg-violet-50" },
 ];
 
-const principlePulls = [
-  { quote: "If you cannot take a calculative decision at the right time, you will be stuck always at the wrong point.", label: "Decisiveness" },
-  { quote: "If you don't carry character with high standards, ethics, dignity and integrity - you can never build meaningful impact.", label: "Character" },
-  { quote: "Be a warrior. We finish what we start. Not for the applause - but for the integrity of the promise.", label: "Authenticity" },
-];
-
 export default function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div className="flex flex-col bg-white text-gray-900">
 
-      {/* ── HEADER ──────────────────────────────────────────────────────── */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-sm font-bold">✓</div>
-            <span className="font-display text-xl font-bold text-gray-900 tracking-tight">stated</span>
-          </Link>
-
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
-            <Link href="/explore"    className="text-gray-500 hover:text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">Explore</Link>
-            <Link href="/challenges" className="text-gray-500 hover:text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">Challenges</Link>
-            <Link href="/principles" className="text-gray-500 hover:text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">Principles</Link>
-            <Link href="/books"      className="text-gray-500 hover:text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">Books</Link>
-            <Link href="/business"   className="text-gray-500 hover:text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">Business</Link>
-            <Link href="/login"      className="text-gray-500 hover:text-gray-900 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-100 transition-all">Login</Link>
-            <Link href="/signup"     className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2 rounded-lg transition-all shadow-sm">Sign up</Link>
-          </nav>
-
-          {/* Mobile: Login button always visible + hamburger for rest */}
-          <div className="flex md:hidden items-center gap-2">
-            <Link href="/login" className="text-gray-700 text-sm font-semibold px-3 py-2 rounded-lg hover:bg-gray-100 transition-all">
-              Login
-            </Link>
-            <Link href="/signup" className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-all shadow-sm whitespace-nowrap">
-              Sign up
-            </Link>
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Menu"
-              className="p-2 -mr-1 text-gray-700"
-            >
-              {menuOpen ? (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M6 18L18 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-              ) : (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile dropdown menu */}
-        {menuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-100 px-4 py-3 flex flex-col gap-1 shadow-lg">
-            <Link href="/explore"    onClick={() => setMenuOpen(false)} className="text-gray-700 text-sm font-medium px-3 py-2.5 rounded-lg hover:bg-gray-100">Explore</Link>
-            <Link href="/challenges" onClick={() => setMenuOpen(false)} className="text-gray-700 text-sm font-medium px-3 py-2.5 rounded-lg hover:bg-gray-100">Challenges</Link>
-            <Link href="/principles" onClick={() => setMenuOpen(false)} className="text-gray-700 text-sm font-medium px-3 py-2.5 rounded-lg hover:bg-gray-100">Principles</Link>
-            <Link href="/books"      onClick={() => setMenuOpen(false)} className="text-gray-700 text-sm font-medium px-3 py-2.5 rounded-lg hover:bg-gray-100">Books</Link>
-            <Link href="/business"   onClick={() => setMenuOpen(false)} className="text-gray-700 text-sm font-medium px-3 py-2.5 rounded-lg hover:bg-gray-100">Business</Link>
-          </div>
-        )}
-      </header>
+      <SiteHeader />
 
       {/* ── HERO ────────────────────────────────────────────────────────── */}
-      <section className="relative pt-28 sm:pt-32 pb-0 overflow-hidden" style={{ background: "linear-gradient(180deg,#eef5ff 0%,#ffffff 100%)" }}>
+      <section className="relative pt-16 sm:pt-20 pb-0 overflow-hidden" style={{ background: "linear-gradient(180deg,#eef5ff 0%,#ffffff 100%)" }}>
         <div className="hero-dots absolute inset-0 opacity-70 pointer-events-none" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
 
@@ -116,6 +57,13 @@ export default function HomePage() {
             <span className="w-2 h-2 rounded-full bg-blue-500 pulse-dot shrink-0" />
             <span>Challenges are now Live</span>
           </div>
+          {LATEST_PRINCIPLES[0] && (
+            <div className="mb-6 sm:mb-8 -mt-3 sm:-mt-4">
+              <Link href={`/principles/${LATEST_PRINCIPLES[0].slug}`} className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
+                <span className="font-semibold text-amber-700">New in Stated Principles:</span> {LATEST_PRINCIPLES[0].name} →
+              </Link>
+            </div>
+          )}
 
           <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-extrabold text-gray-900 leading-[1.05] sm:leading-[1.02] tracking-tight mb-5 sm:mb-6">
             Say it publicly.<br />
@@ -170,8 +118,12 @@ export default function HomePage() {
           <div className="-mx-4 sm:mx-0 px-4 sm:px-0 flex gap-4 overflow-x-auto snap-x pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible">
             {LATEST_PRINCIPLES.slice(0, 4).map((p) => (
               <Link key={p.slug} href={`/principles/${p.slug}`} className="w-64 sm:w-auto shrink-0 snap-start rounded-2xl border border-gray-200 bg-white overflow-hidden hover:shadow-md transition">
-                <Image src={p.photo} alt={p.name} width={400} height={400} className="h-44 w-full object-cover object-top" />
-                <div className="p-4">
+                <div className="flex justify-center bg-gradient-to-b from-stone-50 to-white pt-6">
+                  <div className="h-32 w-32 overflow-hidden rounded-full ring-4 ring-white shadow-md">
+                    <Image src={p.photo} alt={p.name} width={256} height={256} className="h-32 w-32 object-cover" />
+                  </div>
+                </div>
+                <div className="p-4 text-center">
                   <p className="font-semibold text-gray-900 leading-snug">{p.name}</p>
                   <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{p.role}</p>
                   <p className="text-sm italic text-gray-700 mt-2 line-clamp-3">&ldquo;{p.tagline}&rdquo;</p>
@@ -259,67 +211,6 @@ export default function HomePage() {
 
       
       {/* ── STATED PRINCIPLES ───────────────────────────────────────────── */}
-      <section className="bg-white py-16 sm:py-20 px-4 sm:px-6 border-t border-gray-100">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-end justify-between flex-wrap gap-5 mb-8 sm:mb-10">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2" style={{ color: "#b45309" }}>
-                <span className="w-5 h-px inline-block" style={{ background: "#b45309" }} />
-                Stated Principles
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight tracking-tight mb-2">Read what distinguished leaders stand for</h2>
-              <p className="text-sm text-gray-400 font-light max-w-sm leading-relaxed">Principles, beliefs, and lessons from leaders - stated publicly, in their own words.</p>
-            </div>
-            <Link href="/principles" className="text-sm font-medium text-blue-600 border border-blue-200 bg-blue-50 hover:bg-blue-600 hover:text-white px-4 py-2.5 rounded-lg transition-all">Browse all features</Link>
-          </div>
-
-          <Link href="/principles/lt-general-shokin-chauhan" className="block mb-5 rounded-2xl overflow-hidden border border-gray-200 bg-white hover:shadow-xl hover:-translate-y-0.5 transition-all no-underline">
-            <div className="grid md:grid-cols-[300px_1fr]">
-              <div className="relative overflow-hidden bg-stone-100" style={{ minHeight: 220 }}>
-                <Image src="/shokin-portrait.jpg" alt="Lt General Shokin Chauhan" fill className="object-cover" style={{ objectPosition: "center 20%" }} />
-                <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-white border px-3 py-1 rounded-full shadow-sm" style={{ borderColor: "#fde68a" }}>
-                  <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: "#f59e0b" }} />
-                  <span className="text-xs tracking-wider uppercase font-medium" style={{ color: "#b45309", fontFamily: "monospace" }}>Featured - Issue 006</span>
-                </div>
-              </div>
-              <div className="p-5 sm:p-8 flex flex-col justify-center">
-                <p className="flex items-center gap-2 text-xs uppercase tracking-widest mb-3 font-medium" style={{ color: "#b45309", fontFamily: "monospace" }}>
-                  <span className="w-3 h-px inline-block" style={{ background: "#b45309" }} />
-                  Stated Principles - Issue 006
-                </p>
-                <h3 className="text-3xl sm:text-4xl font-light text-gray-900 leading-none tracking-tight mb-2" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
-                  Lt General Shokin <em className="italic" style={{ color: "#d97706" }}>Chauhan</em>
-                </h3>
-                <p className="text-sm text-gray-400 font-light mb-4 leading-relaxed">Indian Army (Retd.) - Former Defence Attach&eacute; to Nepal</p>
-                <blockquote className="text-base sm:text-lg font-light text-gray-600 italic leading-relaxed mb-5 pl-4 border-l-2" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", borderColor: "#fcd34d" }}>
-                  "Leadership is an act of service before it is an exercise of authority."
-                </blockquote>
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {["Leadership", "Integrity", "Service"].map((tag) => (
-                    <span key={tag} className="text-xs text-gray-400 bg-gray-50 border border-gray-200 px-2.5 py-0.5 rounded uppercase tracking-wider" style={{ fontFamily: "monospace" }}>{tag}</span>
-                  ))}
-                </div>
-                <div className="flex items-center justify-between pt-4 border-t border-gray-100 flex-wrap gap-3">
-                  <span className="text-xs text-gray-400 font-light">16 principles - 32 min read</span>
-                  <span className="bg-gray-900 text-white text-xs font-semibold px-4 py-2 rounded-lg">Read feature</span>
-                </div>
-              </div>
-            </div>
-          </Link>
-
-          <div className="hidden md:grid grid-cols-3 gap-4">
-            {principlePulls.map(({ quote, label }) => (
-              <div key={label} className="bg-gray-50 border border-gray-200 rounded-xl p-5">
-                <p className="text-sm font-light text-gray-600 italic leading-relaxed mb-3" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>"{quote}"</p>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full inline-block flex-shrink-0" style={{ background: "#f59e0b" }} />
-                  <span className="text-xs text-gray-400 uppercase tracking-wider" style={{ fontFamily: "monospace" }}>{label}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
       {/* ── STATED BOOKSHELF ────────────────────────────────────────────── */}
       <section className="bg-white py-16 sm:py-20 px-4 sm:px-6 border-t border-gray-100">
         <div className="max-w-5xl mx-auto">

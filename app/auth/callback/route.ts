@@ -8,6 +8,9 @@ export async function GET(request: Request) {
   const tokenHash = searchParams.get("token_hash");
   const type      = searchParams.get("type");
   const next      = searchParams.get("next") ?? "/dashboard";
+  // Only allow same-site paths so the redirect can't be abused.
+  const safeNext  = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+  const redir     = safeNext !== "/dashboard" ? "&redirect=" + encodeURIComponent(safeNext) : "";
 
   const supabase = await createClient();
 
@@ -45,7 +48,7 @@ export async function GET(request: Request) {
   const { data: existingCompany } = await supabase
     .from("companies").select("id").eq("owner_user_id", user.id).maybeSingle();
 
-  if (existingProfile) return NextResponse.redirect(origin + "/dashboard");
+  if (existingProfile) return NextResponse.redirect(origin + safeNext);
   if (existingCompany) return NextResponse.redirect(origin + "/dashboard/company");
 
   // New signup - read metadata stored during signUp()
@@ -54,7 +57,7 @@ export async function GET(request: Request) {
   const accountType = (metadata.account_type as string | undefined) ?? "individual";
 
   if (!username) {
-    return NextResponse.redirect(origin + "/login?confirmed=1");
+    return NextResponse.redirect(origin + "/login?confirmed=1" + redir);
   }
 
   // Race condition guard
@@ -74,7 +77,7 @@ export async function GET(request: Request) {
       console.error("Profile creation error:", error.message);
       return NextResponse.redirect(origin + "/login?error=profile_creation_failed");
     }
-    return NextResponse.redirect(origin + "/login?confirmed=1");
+    return NextResponse.redirect(origin + "/login?confirmed=1" + redir);
   }
 
   // Create company
@@ -97,8 +100,8 @@ export async function GET(request: Request) {
       company_id: company.id, user_id: user.id, role: "owner",
     });
 
-    return NextResponse.redirect(origin + "/login?confirmed=1&type=company");
+    return NextResponse.redirect(origin + "/login?confirmed=1&type=company" + redir);
   }
 
-  return NextResponse.redirect(origin + "/" + next);
+  return NextResponse.redirect(origin + safeNext);
 }

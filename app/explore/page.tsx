@@ -154,8 +154,12 @@ export default function ExplorePage() {
           <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
             {LATEST_PRINCIPLES.slice(0, 4).map((p) => (
               <Link key={p.slug} href={`/principles/${p.slug}`} className="w-64 shrink-0 snap-start overflow-hidden rounded-xl border border-gray-200 bg-white transition hover:shadow-md sm:w-auto">
-                <Image src={p.photo} alt={p.name} width={400} height={400} className="h-44 w-full object-cover object-top" />
-                <div className="p-4">
+                <div className="flex justify-center bg-gradient-to-b from-stone-50 to-white pt-6">
+                  <div className="h-32 w-32 overflow-hidden rounded-full ring-4 ring-white shadow-md">
+                    <Image src={p.photo} alt={p.name} width={256} height={256} className="h-32 w-32 object-cover" />
+                  </div>
+                </div>
+                <div className="p-4 text-center">
                   <p className="font-semibold leading-snug">{p.name}</p>
                   <p className="mt-0.5 line-clamp-1 text-xs text-gray-500">{p.role}</p>
                   <p className="mt-2 line-clamp-3 text-sm italic text-gray-700">&ldquo;{p.tagline}&rdquo;</p>

@@ -82,6 +82,9 @@ export default function ChallengeSubmitForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    if (uploading) { setError("Please wait for your file to finish uploading."); return; }
+    if (requireFile === "required" && !fileUrl) { setError("Please upload the required file before submitting."); return; }
+    if (requireText === "required" && !textResponse.trim()) { setError("Please write your text response."); return; }
     setSubmitting(true);
 
     try {
@@ -124,6 +127,10 @@ export default function ChallengeSubmitForm({
         <p className="text-sm text-green-700 font-light leading-relaxed max-w-sm mx-auto">
           Your response has been submitted. The poster will review all submissions and reach out to shortlisted candidates.
         </p>
+        <div className="mt-5 flex flex-col sm:flex-row gap-2 justify-center">
+          <a href="/challenges" className="bg-green-700 hover:bg-green-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl no-underline">Browse more challenges</a>
+          <a href="/dashboard" className="bg-white border border-green-300 text-green-800 text-sm font-semibold px-5 py-2.5 rounded-xl no-underline">Go to my dashboard</a>
+        </div>
       </div>
     );
   }
@@ -138,6 +145,16 @@ export default function ChallengeSubmitForm({
         <p className="text-sm text-gray-500 font-light mb-6">
           Your submission is public and visible to the challenge poster. Make it count.
         </p>
+
+        <div className="flex flex-wrap gap-2 mb-6">
+          {([
+            ["Text", requireText], ["Link", requireLink], ["Video", requireVideo], ["File", requireFile],
+          ] as const).filter(([, v]) => v !== "disabled").map(([label, v]) => (
+            <span key={label} className={`text-xs font-semibold px-3 py-1 rounded-full border ${v === "required" ? "bg-blue-50 border-blue-200 text-blue-700" : "bg-gray-50 border-gray-200 text-gray-500"}`}>
+              {label} · {v === "required" ? "required" : "optional"}
+            </span>
+          ))}
+        </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
 

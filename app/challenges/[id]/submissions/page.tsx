@@ -35,15 +35,22 @@ export default async function SubmissionsPage({ params }: { params: Promise<{ id
   if (challenge.posted_by_user_id !== session.user.id) notFound();
 
   // Fetch all submissions with submitter profile
-  const { data: submissions } = await supabase
+  const { data: submissionsRaw } = await supabase
     .from("challenge_submissions")
     .select(`
       id, created_at, status, poster_notes,
-      text_response, link_url, file_url, file_name, video_url,
-      profiles!submitted_by ( full_name, username, avatar_url )
+      text_response, link_url, file_url, file_name, video_url, submitted_by
     `)
     .eq("challenge_id", id)
     .order("created_at", { ascending: false });
+
+  // Submitter profiles fetched separately (FK joins fail silently on this schema).
+  const submitterIds = Array.from(new Set((submissionsRaw || []).map((s: any) => s.submitted_by).filter(Boolean)));
+  const { data: submitterRows } = submitterIds.length
+    ? await supabase.from("profiles").select("id, display_name, username, avatar_url").in("id", submitterIds)
+    : { data: [] as any[] };
+  const profileById = new Map((submitterRows || []).map((p: any) => [p.id, p]));
+  const submissions = (submissionsRaw || []).map((s: any) => ({ ...s, profiles: profileById.get(s.submitted_by) || null }));
 
   const typeConfig = CHALLENGE_TYPES[challenge.type as ChallengeType];
 
@@ -152,7 +159,7 @@ export default async function SubmissionsPage({ params }: { params: Promise<{ id
             {submissions.map((sub: any) => {
               const statusLabel = SUBMISSION_STATUS_LABELS[sub.status];
               const subProfiles = (sub as any).profiles;
-              const submitterName = subProfiles?.full_name || subProfiles?.username || "Anonymous";
+              const submitterName = subProfiles?.display_name || subProfiles?.username || "Anonymous";
 
               return (
                 <div key={sub.id} className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
@@ -161,7 +168,7 @@ export default async function SubmissionsPage({ params }: { params: Promise<{ id
                     {/* Submitter + status */}
                     <div className="flex items-start justify-between flex-wrap gap-3 mb-4">
                       <Link
-                        href={`/profile/${(sub as any).profiles?.username}`}
+                        href={`/u/${(sub as any).profiles?.username}`}
                         className="flex items-center gap-2.5 no-underline group"
                       >
                         <div className="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-sm font-bold shrink-0">

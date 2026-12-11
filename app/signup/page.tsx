@@ -57,6 +57,9 @@ export default function SignupPage() {
 
     setLoading(true);
     const lower = username.toLowerCase();
+    // Return to the page that sent the visitor here (e.g. a challenge) after email confirmation.
+    const rp = new URLSearchParams(window.location.search).get("redirect");
+    const redirectTo = rp && rp.startsWith("/") && !rp.startsWith("//") ? rp : "";
 
     try {
       const { error: authError } = await supabase.auth.signUp({
@@ -69,7 +72,7 @@ export default function SignupPage() {
             account_type: accountType,
           },
           // Callback lands on /auth/callback which handles profile creation
-          emailRedirectTo: window.location.origin + "/auth/callback",
+          emailRedirectTo: window.location.origin + "/auth/callback" + (redirectTo ? "?next=" + encodeURIComponent(redirectTo) : ""),
         },
       });
 
