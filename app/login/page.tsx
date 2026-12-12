@@ -90,10 +90,10 @@ function LoginForm() {
   const isCompanyConfirmed = isConfirmed && typeParam === "company";
 
   return (
-    <div style={{ background: "#fff", borderRadius: 24, padding: "40px 32px", width: "100%", maxWidth: 400, boxShadow: "0 4px 24px rgba(0,0,0,0.07)", border: "1px solid #f0f1f6" }}>
+    <div style={{ background: "#fff", borderRadius: 24, padding: "40px 32px", width: "100%", maxWidth: 400, boxShadow: "0 4px 24px rgba(0,0,0,0.07)", border: "1px solid #f3efe8" }}>
 
       <div style={{ textAlign: "center" as const, marginBottom: 28 }}>
-        <div style={{ fontSize: 28, fontWeight: 800, color: "#4338ca", marginBottom: 6 }}>Stated</div>
+        <div style={{ fontSize: 28, fontWeight: 800, color: "#1d6b55", marginBottom: 6 }}>Stated</div>
         <div style={{ fontSize: 13, color: "#9ca3af" }}>
           {inviteToken ? "Login to accept your invitation" : redirectParam ? "Login to continue" : "Login to your accountability profile"}
         </div>
@@ -128,11 +128,11 @@ function LoginForm() {
 
       {/* Redirect context banner */}
       {!inviteToken && redirectParam && (
-        <div style={{ background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 12, padding: "10px 14px", marginBottom: 20, display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ background: "#eef7f3", border: "1px solid #abd8c8", borderRadius: 12, padding: "10px 14px", marginBottom: 20, display: "flex", alignItems: "center", gap: 8 }}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M2 8h12M8 2l6 6-6 6" stroke="#2563eb" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M2 8h12M8 2l6 6-6 6" stroke="#1d6b55" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-          <span style={{ fontSize: 12, fontWeight: 600, color: "#1d4ed8" }}>Log in to continue where you left off</span>
+          <span style={{ fontSize: 12, fontWeight: 600, color: "#165647" }}>Log in to continue where you left off</span>
         </div>
       )}
 
@@ -142,7 +142,7 @@ function LoginForm() {
           <input
             type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
             placeholder="you@email.com"
-            style={{ width: "100%", border: "1px solid #e8eaf2", borderRadius: 10, padding: "11px 14px", fontSize: 14, color: "#0f0c29", outline: "none", fontFamily: "inherit", background: "#f8f9fc", boxSizing: "border-box" as const }}
+            style={{ width: "100%", border: "1px solid #e8e2d6", borderRadius: 10, padding: "11px 14px", fontSize: 14, color: "#1a1812", outline: "none", fontFamily: "inherit", background: "#faf8f4", boxSizing: "border-box" as const }}
           />
         </div>
 
@@ -151,12 +151,12 @@ function LoginForm() {
           <input
             type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
             placeholder="Your password"
-            style={{ width: "100%", border: "1px solid #e8eaf2", borderRadius: 10, padding: "11px 14px", fontSize: 14, color: "#0f0c29", outline: "none", fontFamily: "inherit", background: "#f8f9fc", boxSizing: "border-box" as const }}
+            style={{ width: "100%", border: "1px solid #e8e2d6", borderRadius: 10, padding: "11px 14px", fontSize: 14, color: "#1a1812", outline: "none", fontFamily: "inherit", background: "#faf8f4", boxSizing: "border-box" as const }}
           />
         </div>
 
         <div style={{ textAlign: "right" as const, marginBottom: 20 }}>
-          <Link href="/forgot-password" style={{ fontSize: 12, fontWeight: 600, color: "#4338ca", textDecoration: "none" }}>
+          <Link href="/forgot-password" style={{ fontSize: 12, fontWeight: 600, color: "#1d6b55", textDecoration: "none" }}>
             Forgot password?
           </Link>
         </div>
@@ -169,7 +169,7 @@ function LoginForm() {
 
         <button
           type="submit" disabled={loading}
-          style={{ width: "100%", padding: "13px", background: loading ? "#9ca3af" : "linear-gradient(135deg,#4338ca,#6366f1)", border: "none", borderRadius: 12, color: "#fff", fontSize: 14, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: loading ? "none" : "0 3px 12px rgba(67,56,202,0.3)" }}
+          style={{ width: "100%", padding: "13px", background: loading ? "#9ca3af" : "linear-gradient(135deg,#1d6b55,#2a8269)", border: "none", borderRadius: 12, color: "#fff", fontSize: 14, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: loading ? "none" : "0 3px 12px rgba(67,56,202,0.3)" }}
         >
           {loading ? "Logging in..." : "Login"}
         </button>
@@ -177,7 +177,7 @@ function LoginForm() {
 
       <p style={{ textAlign: "center" as const, fontSize: 13, color: "#9ca3af", marginTop: 20 }}>
         Don't have an account?{" "}
-        <Link href={redirectParam ? `/signup?redirect=${encodeURIComponent(redirectParam)}` : "/signup"} style={{ color: "#4338ca", fontWeight: 600, textDecoration: "none" }}>
+        <Link href={redirectParam ? `/signup?redirect=${encodeURIComponent(redirectParam)}` : "/signup"} style={{ color: "#1d6b55", fontWeight: 600, textDecoration: "none" }}>
           Create account
         </Link>
       </p>
@@ -187,7 +187,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f2f3f7", padding: "0 16px" }}>
+    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f3efe8", padding: "0 16px" }}>
       <Suspense fallback={
         <div style={{ background: "#fff", borderRadius: 24, padding: "40px 32px", width: "100%", maxWidth: 400, textAlign: "center" as const, color: "#9ca3af", fontSize: 14 }}>
           Loading...

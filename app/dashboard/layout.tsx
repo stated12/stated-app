@@ -119,7 +119,7 @@ export default function DashboardLayout({
         <span style={{ color: active ? ac : "#9ca3af", display: "flex", flexShrink: 0 }}>{icon}</span>
         {label}
         {badge ? (
-          <span style={{ marginLeft: "auto", background: "#2563eb", color: "#fff", fontSize: 10, fontWeight: 700, borderRadius: 20, padding: "1px 7px", minWidth: 18, textAlign: "center" }}>
+          <span style={{ marginLeft: "auto", background: "#1d6b55", color: "#fff", fontSize: 10, fontWeight: 700, borderRadius: 20, padding: "1px 7px", minWidth: 18, textAlign: "center" }}>
             {badge}
           </span>
         ) : null}
@@ -316,7 +316,7 @@ export default function DashboardLayout({
               {I.home}
               <span style={{ fontSize: 9, fontWeight: 600 }}>Home</span>
             </Link>
-            <Link href="/challenges" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, textDecoration: "none", color: pathname.startsWith("/challenges") ? "#2563eb" : "#9ca3af" }}>
+            <Link href="/challenges" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, textDecoration: "none", color: pathname.startsWith("/challenges") ? "#1d6b55" : "#9ca3af" }}>
               {I.challenges}
               <span style={{ fontSize: 9, fontWeight: 500 }}>Challenges</span>
             </Link>

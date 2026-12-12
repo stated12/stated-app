@@ -96,7 +96,7 @@ export default function PayChallengePage() {
             setSubmitting(false);
           }
         },
-        theme: { color: "#2563eb" },
+        theme: { color: "#1d6b55" },
         modal: { ondismiss: () => setSubmitting(false) },
       };
 
@@ -109,7 +109,7 @@ export default function PayChallengePage() {
 
   if (loading) return (
     <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f9fafb" }}>
-      <div style={{ width: 32, height: 32, border: "3px solid #e5e7eb", borderTopColor: "#2563eb", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+      <div style={{ width: 32, height: 32, border: "3px solid #e5e7eb", borderTopColor: "#1d6b55", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
       <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
     </div>
   );
@@ -149,14 +149,14 @@ export default function PayChallengePage() {
               const selected = plan === p;
               return (
                 <button key={p} onClick={() => setPlan(p)}
-                  style={{ textAlign: "left", background: selected ? "#eff6ff" : "#fff", border: `2px solid ${selected ? "#2563eb" : "#e5e7eb"}`, borderRadius: 12, padding: "14px 16px", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 12, position: "relative" }}>
-                  {pl.badge && <div style={{ position: "absolute", top: -8, right: 12, background: "#2563eb", color: "#fff", fontSize: 9, fontWeight: 700, padding: "2px 8px", borderRadius: 20 }}>{pl.badge}</div>}
-                  <div style={{ width: 18, height: 18, borderRadius: "50%", border: `2px solid ${selected ? "#2563eb" : "#d1d5db"}`, background: selected ? "#2563eb" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  style={{ textAlign: "left", background: selected ? "#eef7f3" : "#fff", border: `2px solid ${selected ? "#1d6b55" : "#e5e7eb"}`, borderRadius: 12, padding: "14px 16px", cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 12, position: "relative" }}>
+                  {pl.badge && <div style={{ position: "absolute", top: -8, right: 12, background: "#1d6b55", color: "#fff", fontSize: 9, fontWeight: 700, padding: "2px 8px", borderRadius: 20 }}>{pl.badge}</div>}
+                  <div style={{ width: 18, height: 18, borderRadius: "50%", border: `2px solid ${selected ? "#1d6b55" : "#d1d5db"}`, background: selected ? "#1d6b55" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     {selected && <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#fff" }} />}
                   </div>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 4 }}>
-                      <span style={{ fontSize: 18, fontWeight: 800, color: selected ? "#2563eb" : "#0f172a" }}>Rs.{pPrice.toLocaleString("en-IN")}</span>
+                      <span style={{ fontSize: 18, fontWeight: 800, color: selected ? "#1d6b55" : "#0f172a" }}>Rs.{pPrice.toLocaleString("en-IN")}</span>
                       <span style={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>{pl.label}</span>
                     </div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
@@ -187,7 +187,7 @@ export default function PayChallengePage() {
           <div style={{ height: 1, background: "#e5e7eb", margin: "8px 0" }} />
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 16, fontWeight: 800 }}>
             <span>Total</span>
-            <span style={{ color: "#2563eb" }}>Rs.{price.toLocaleString("en-IN")}</span>
+            <span style={{ color: "#1d6b55" }}>Rs.{price.toLocaleString("en-IN")}</span>
           </div>
           <div style={{ fontSize: 11, color: "#9ca3af", marginTop: 4 }}>Inclusive of GST. Powered by Razorpay.</div>
         </div>
@@ -201,7 +201,7 @@ export default function PayChallengePage() {
         <button
           onClick={handlePayment}
           disabled={submitting}
-          style={{ width: "100%", background: submitting ? "#93c5fd" : "#2563eb", color: "#fff", border: "none", borderRadius: 12, padding: "16px", fontSize: 15, fontWeight: 700, cursor: submitting ? "not-allowed" : "pointer", fontFamily: "inherit" }}
+          style={{ width: "100%", background: submitting ? "#7cc0a8" : "#1d6b55", color: "#fff", border: "none", borderRadius: 12, padding: "16px", fontSize: 15, fontWeight: 700, cursor: submitting ? "not-allowed" : "pointer", fontFamily: "inherit" }}
         >
           {submitting ? "Processing..." : `Pay Rs.${price.toLocaleString("en-IN")} and Publish`}
         </button>

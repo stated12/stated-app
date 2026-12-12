@@ -35,7 +35,7 @@ export default function CommitmentList({
   function getBadgeStyle(status: string): React.CSSProperties {
     switch (status) {
       case "active":    return { background: "#dcfce7", color: "#15803d" };
-      case "completed": return { background: "#dbeafe", color: "#1d4ed8" };
+      case "completed": return { background: "#d5ece3", color: "#165647" };
       case "withdrawn": return { background: "#f3f4f6", color: "#6b7280" };
       case "expired":   return { background: "#fee2e2", color: "#b91c1c" };
       case "paused":    return { background: "#fef3c7", color: "#92400e" };

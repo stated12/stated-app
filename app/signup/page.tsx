@@ -98,27 +98,27 @@ export default function SignupPage() {
   // -- Check your email screen -----------------------------------------------
   if (submitted) {
     return (
-      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f2f3f7", padding: "24px 16px" }}>
-        <div style={{ background: "#fff", borderRadius: 24, padding: "40px 32px", width: "100%", maxWidth: 400, boxShadow: "0 4px 24px rgba(0,0,0,0.07)", border: "1px solid #f0f1f6", textAlign: "center" as const }}>
-          <div style={{ width: 64, height: 64, borderRadius: "50%", background: "linear-gradient(135deg,#4338ca,#6366f1)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px", boxShadow: "0 4px 16px rgba(67,56,202,0.3)" }}>
+      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f3efe8", padding: "24px 16px" }}>
+        <div style={{ background: "#fff", borderRadius: 24, padding: "40px 32px", width: "100%", maxWidth: 400, boxShadow: "0 4px 24px rgba(0,0,0,0.07)", border: "1px solid #f3efe8", textAlign: "center" as const }}>
+          <div style={{ width: 64, height: 64, borderRadius: "50%", background: "linear-gradient(135deg,#1d6b55,#2a8269)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px", boxShadow: "0 4px 16px rgba(67,56,202,0.3)" }}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
               <path d="M3 8l9 6 9-6M3 8v10a1 1 0 001 1h16a1 1 0 001-1V8M3 8a1 1 0 011-1h16a1 1 0 011 1" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: "#0f0c29", marginBottom: 8 }}>Check your email</div>
+          <div style={{ fontSize: 20, fontWeight: 800, color: "#1a1812", marginBottom: 8 }}>Check your email</div>
           <div style={{ fontSize: 13, color: "#6b7280", lineHeight: 1.7, marginBottom: 24 }}>
             We sent a confirmation link to
             <br />
-            <strong style={{ color: "#0f0c29" }}>{email}</strong>
+            <strong style={{ color: "#1a1812" }}>{email}</strong>
             <br />
             Click the link to activate your{" "}
             <strong>{isCompany ? "company" : "individual"}</strong> account.
           </div>
-          <div style={{ background: "#f8f9fc", borderRadius: 12, padding: "12px 16px", marginBottom: 20, fontSize: 12, color: "#6b7280", lineHeight: 1.6 }}>
+          <div style={{ background: "#faf8f4", borderRadius: 12, padding: "12px 16px", marginBottom: 20, fontSize: 12, color: "#6b7280", lineHeight: 1.6 }}>
             Didn't receive it? Check your spam folder or{" "}
             <span
               onClick={() => setSubmitted(false)}
-              style={{ color: "#4338ca", fontWeight: 600, cursor: "pointer" }}
+              style={{ color: "#1d6b55", fontWeight: 600, cursor: "pointer" }}
             >
               try again
             </span>
@@ -126,7 +126,7 @@ export default function SignupPage() {
           </div>
           <div style={{ fontSize: 12, color: "#9ca3af" }}>
             Already confirmed?{" "}
-            <span onClick={() => router.push("/login")} style={{ color: "#4338ca", fontWeight: 600, cursor: "pointer" }}>
+            <span onClick={() => router.push("/login")} style={{ color: "#1d6b55", fontWeight: 600, cursor: "pointer" }}>
               Login
             </span>
           </div>
@@ -137,22 +137,22 @@ export default function SignupPage() {
 
   // -- Signup form -----------------------------------------------------------
   return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f2f3f7", padding: "24px 16px" }}>
-      <form onSubmit={handleSignup} style={{ background: "#fff", borderRadius: 24, padding: "40px 32px", width: "100%", maxWidth: 400, boxShadow: "0 4px 24px rgba(0,0,0,0.07)", border: "1px solid #f0f1f6" }}>
+    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f3efe8", padding: "24px 16px" }}>
+      <form onSubmit={handleSignup} style={{ background: "#fff", borderRadius: 24, padding: "40px 32px", width: "100%", maxWidth: 400, boxShadow: "0 4px 24px rgba(0,0,0,0.07)", border: "1px solid #f3efe8" }}>
 
         <div style={{ textAlign: "center" as const, marginBottom: 28 }}>
-          <div style={{ fontSize: 28, fontWeight: 800, color: "#4338ca", marginBottom: 6 }}>Stated</div>
+          <div style={{ fontSize: 28, fontWeight: 800, color: "#1d6b55", marginBottom: 6 }}>Stated</div>
           <div style={{ fontSize: 13, color: "#9ca3af" }}>Make commitments. Stay accountable. Build trust publicly.</div>
         </div>
 
         {/* Account type toggle */}
-        <div style={{ display: "flex", gap: 8, marginBottom: 20, background: "#f2f3f7", borderRadius: 12, padding: 4 }}>
+        <div style={{ display: "flex", gap: 8, marginBottom: 20, background: "#f3efe8", borderRadius: 12, padding: 4 }}>
           {(["individual", "company"] as const).map((type) => (
             <button
               key={type}
               type="button"
               onClick={() => setAccountType(type)}
-              style={{ flex: 1, padding: "9px", borderRadius: 9, border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 700, background: accountType === type ? "#fff" : "transparent", color: accountType === type ? "#4338ca" : "#9ca3af", boxShadow: accountType === type ? "0 1px 6px rgba(0,0,0,0.08)" : "none", transition: "all 0.15s", textTransform: "capitalize" as const }}
+              style={{ flex: 1, padding: "9px", borderRadius: 9, border: "none", cursor: "pointer", fontFamily: "inherit", fontSize: 13, fontWeight: 700, background: accountType === type ? "#fff" : "transparent", color: accountType === type ? "#1d6b55" : "#9ca3af", boxShadow: accountType === type ? "0 1px 6px rgba(0,0,0,0.08)" : "none", transition: "all 0.15s", textTransform: "capitalize" as const }}
             >
               {type === "individual" ? "Individual" : "Company"}
             </button>
@@ -179,7 +179,7 @@ export default function SignupPage() {
               minLength={3}
               maxLength={20}
               onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
-              style={{ width: "100%", border: `1.5px solid ${usernameStatus === "available" ? "#10b981" : usernameStatus === "taken" ? "#ef4444" : "#e8eaf2"}`, borderRadius: 10, padding: "11px 40px 11px 14px", fontSize: 14, color: "#0f0c29", outline: "none", fontFamily: "inherit", background: "#f8f9fc", boxSizing: "border-box" as const }}
+              style={{ width: "100%", border: `1.5px solid ${usernameStatus === "available" ? "#10b981" : usernameStatus === "taken" ? "#ef4444" : "#e8e2d6"}`, borderRadius: 10, padding: "11px 40px 11px 14px", fontSize: 14, color: "#1a1812", outline: "none", fontFamily: "inherit", background: "#faf8f4", boxSizing: "border-box" as const }}
             />
             <div style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", fontSize: 14 }}>
               {usernameStatus === "checking" && <span style={{ color: "#9ca3af" }}>...</span>}
@@ -187,7 +187,7 @@ export default function SignupPage() {
               {usernameStatus === "taken" && <span style={{ color: "#ef4444" }}>X</span>}
             </div>
           </div>
-          <div style={{ marginTop: 6, padding: "7px 12px", background: usernameStatus === "available" ? "#f0fdf4" : "#f8f9fc", borderRadius: 8, border: `1px solid ${usernameStatus === "available" ? "#bbf7d0" : "#f0f1f6"}` }}>
+          <div style={{ marginTop: 6, padding: "7px 12px", background: usernameStatus === "available" ? "#f0fdf4" : "#faf8f4", borderRadius: 8, border: `1px solid ${usernameStatus === "available" ? "#bbf7d0" : "#f3efe8"}` }}>
             <span style={{ fontSize: 11, color: usernameStatus === "available" ? "#15803d" : "#9ca3af", fontWeight: 500 }}>{profileUrl}</span>
           </div>
           <div style={{ fontSize: 11, color: "#9ca3af", marginTop: 4 }}>Permanent - cannot be changed after signup</div>
@@ -199,7 +199,7 @@ export default function SignupPage() {
           <input
             type="email" placeholder="you@email.com" required value={email}
             onChange={(e) => setEmail(e.target.value)}
-            style={{ width: "100%", border: "1px solid #e8eaf2", borderRadius: 10, padding: "11px 14px", fontSize: 14, color: "#0f0c29", outline: "none", fontFamily: "inherit", background: "#f8f9fc", boxSizing: "border-box" as const }}
+            style={{ width: "100%", border: "1px solid #e8e2d6", borderRadius: 10, padding: "11px 14px", fontSize: 14, color: "#1a1812", outline: "none", fontFamily: "inherit", background: "#faf8f4", boxSizing: "border-box" as const }}
           />
         </div>
 
@@ -209,12 +209,12 @@ export default function SignupPage() {
           <input
             type="password" placeholder="Min 8 chars + number or symbol" required minLength={8}
             value={password} onChange={(e) => setPassword(e.target.value)}
-            style={{ width: "100%", border: "1px solid #e8eaf2", borderRadius: 10, padding: "11px 14px", fontSize: 14, color: "#0f0c29", outline: "none", fontFamily: "inherit", background: "#f8f9fc", boxSizing: "border-box" as const }}
+            style={{ width: "100%", border: "1px solid #e8e2d6", borderRadius: 10, padding: "11px 14px", fontSize: 14, color: "#1a1812", outline: "none", fontFamily: "inherit", background: "#faf8f4", boxSizing: "border-box" as const }}
           />
         </div>
 
         <div style={{ background: "#eef2ff", borderRadius: 10, padding: "10px 14px", marginBottom: 20, display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ fontSize: 12, fontWeight: 600, color: "#4338ca" }}>
+          <span style={{ fontSize: 12, fontWeight: 600, color: "#1d6b55" }}>
             {isCompany ? "Start with 5 free company credits - no credit card needed" : "Start with 5 free commitments - no credit card needed"}
           </span>
         </div>
@@ -227,14 +227,14 @@ export default function SignupPage() {
 
         <button
           type="submit" disabled={loading}
-          style={{ width: "100%", padding: "13px", background: loading ? "#9ca3af" : "linear-gradient(135deg,#4338ca,#6366f1)", border: "none", borderRadius: 12, color: "#fff", fontSize: 14, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: loading ? "none" : "0 3px 12px rgba(67,56,202,0.3)" }}
+          style={{ width: "100%", padding: "13px", background: loading ? "#9ca3af" : "linear-gradient(135deg,#1d6b55,#2a8269)", border: "none", borderRadius: 12, color: "#fff", fontSize: 14, fontWeight: 700, cursor: loading ? "not-allowed" : "pointer", fontFamily: "inherit", boxShadow: loading ? "none" : "0 3px 12px rgba(67,56,202,0.3)" }}
         >
           {loading ? "Creating account..." : `Create ${isCompany ? "Company" : ""} Account`}
         </button>
 
         <p style={{ textAlign: "center" as const, fontSize: 13, color: "#9ca3af", marginTop: 20 }}>
           Already have an account?{" "}
-          <span onClick={() => router.push("/login")} style={{ color: "#4338ca", fontWeight: 600, cursor: "pointer" }}>Login</span>
+          <span onClick={() => router.push("/login")} style={{ color: "#1d6b55", fontWeight: 600, cursor: "pointer" }}>Login</span>
         </p>
 
       </form>

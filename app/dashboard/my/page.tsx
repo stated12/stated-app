@@ -21,7 +21,7 @@ type CommitmentUpdate = {
 function statusStyle(status: string): { color: string; bg: string } {
   switch (status) {
     case "active":    return { color: "#15803d", bg: "#dcfce7" };
-    case "completed": return { color: "#1d4ed8", bg: "#dbeafe" };
+    case "completed": return { color: "#165647", bg: "#d5ece3" };
     case "paused":    return { color: "#92400e", bg: "#fef3c7" };
     case "withdrawn": return { color: "#6b7280", bg: "#f3f4f6" };
     case "expired":   return { color: "#b91c1c", bg: "#fee2e2" };

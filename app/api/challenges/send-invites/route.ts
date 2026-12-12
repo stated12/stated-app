@@ -33,7 +33,7 @@ function buildInviteHtml(params: {
     <table width="560" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;max-width:560px;">
       <tr><td style="padding:20px 28px;border-bottom:1px solid #f3f4f6;">
         <div style="display:inline-flex;align-items:center;">
-          <div style="width:26px;height:26px;background:#2563eb;border-radius:7px;display:inline-block;text-align:center;line-height:26px;color:white;font-weight:700;font-size:12px;margin-right:8px;">&#10003;</div>
+          <div style="width:26px;height:26px;background:#1d6b55;border-radius:7px;display:inline-block;text-align:center;line-height:26px;color:white;font-weight:700;font-size:12px;margin-right:8px;">&#10003;</div>
           <span style="font-size:15px;font-weight:700;color:#111827;">stated</span>
         </div>
       </td></tr>
@@ -48,7 +48,7 @@ function buildInviteHtml(params: {
         </div>
         <p style="margin:0 0 22px;font-size:13px;color:#374151;line-height:1.6;">On Stated, challenges are different. You do not send a CV — you submit real work. The best execution wins.</p>
         <table width="100%"><tr><td align="center">
-          <a href="${challengeUrl}" style="display:inline-block;background:#2563eb;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;">View challenge and respond</a>
+          <a href="${challengeUrl}" style="display:inline-block;background:#1d6b55;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;">View challenge and respond</a>
         </td></tr></table>
       </td></tr>
       <tr><td style="padding:16px 28px;background:#f8fafc;border-top:1px solid #f3f4f6;">

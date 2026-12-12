@@ -88,7 +88,7 @@ export async function POST(request: Request) {
         </p>
         <p style="color:#374151;margin-bottom:24px">Your role: <strong>${role}</strong></p>
         <a href="${inviteUrl}"
-           style="display:inline-block;background:#2563eb;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px">
+           style="display:inline-block;background:#1d6b55;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px">
           Accept Invitation
         </a>
         <p style="color:#9ca3af;font-size:12px;margin-top:24px">

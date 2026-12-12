@@ -115,7 +115,7 @@ export default function InvitePage() {
 
   if (loading) return (
     <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f9fafb" }}>
-      <div style={{ width: 32, height: 32, border: "3px solid #e5e7eb", borderTopColor: "#2563eb", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+      <div style={{ width: 32, height: 32, border: "3px solid #e5e7eb", borderTopColor: "#1d6b55", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
       <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
     </div>
   );
@@ -136,9 +136,9 @@ export default function InvitePage() {
         </div>
 
         {/* Invites remaining */}
-        <div style={{ background: remaining > 0 ? "#eff6ff" : "#fef2f2", border: `1px solid ${remaining > 0 ? "#bfdbfe" : "#fecaca"}`, borderRadius: 12, padding: "14px 18px", marginBottom: 20, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div style={{ background: remaining > 0 ? "#eef7f3" : "#fef2f2", border: `1px solid ${remaining > 0 ? "#abd8c8" : "#fecaca"}`, borderRadius: 12, padding: "14px 18px", marginBottom: 20, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
-            <div style={{ fontSize: 22, fontWeight: 800, color: remaining > 0 ? "#1d4ed8" : "#dc2626" }}>{remaining}</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: remaining > 0 ? "#165647" : "#dc2626" }}>{remaining}</div>
             <div style={{ fontSize: 12, color: "#6b7280" }}>email invites remaining</div>
           </div>
           <div style={{ textAlign: "right" }}>
@@ -210,7 +210,7 @@ export default function InvitePage() {
                 />
                 <button
                   onClick={addManual}
-                  style={{ background: "#2563eb", color: "#fff", border: "none", borderRadius: 8, padding: "9px 16px", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
+                  style={{ background: "#1d6b55", color: "#fff", border: "none", borderRadius: 8, padding: "9px 16px", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>
                   Add
                 </button>
               </div>
@@ -250,7 +250,7 @@ export default function InvitePage() {
             <button
               onClick={sendInvites}
               disabled={sending || contacts.length === 0 || contacts.length > remaining}
-              style={{ width: "100%", background: sending || contacts.length === 0 || contacts.length > remaining ? "#e5e7eb" : "#2563eb", color: sending || contacts.length === 0 || contacts.length > remaining ? "#9ca3af" : "#fff", border: "none", borderRadius: 12, padding: "15px", fontSize: 15, fontWeight: 700, cursor: sending || contacts.length === 0 ? "not-allowed" : "pointer", fontFamily: "inherit" }}>
+              style={{ width: "100%", background: sending || contacts.length === 0 || contacts.length > remaining ? "#e5e7eb" : "#1d6b55", color: sending || contacts.length === 0 || contacts.length > remaining ? "#9ca3af" : "#fff", border: "none", borderRadius: 12, padding: "15px", fontSize: 15, fontWeight: 700, cursor: sending || contacts.length === 0 ? "not-allowed" : "pointer", fontFamily: "inherit" }}>
               {sending ? "Sending..." : `Send ${contacts.length || ""} invite${contacts.length !== 1 ? "s" : ""} via email`}
             </button>
             <p style={{ fontSize: 11, color: "#9ca3af", textAlign: "center", marginTop: 8 }}>

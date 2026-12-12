@@ -73,7 +73,7 @@ export default function CheerButton({
         alignItems: "center",
         gap: isSmall ? 4 : 6,
         background: cheered ? "#fff7ed" : "#fff",
-        border: `1.5px solid ${cheered ? "#f97316" : "#e8eaf2"}`,
+        border: `1.5px solid ${cheered ? "#f97316" : "#e8e2d6"}`,
         borderRadius: 20,
         padding: isSmall ? "4px 10px" : "7px 14px",
         cursor: "pointer",

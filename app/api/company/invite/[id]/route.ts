@@ -94,7 +94,7 @@ invited you to help manage their profile on <strong>Stated</strong>.
 <p>Your role: <b>${invite.role}</b></p>
 
 <p>
-<a href="${inviteUrl}" style="background:#2563eb;color:white;padding:10px 18px;border-radius:6px;text-decoration:none;">
+<a href="${inviteUrl}" style="background:#1d6b55;color:white;padding:10px 18px;border-radius:6px;text-decoration:none;">
 Accept Invitation
 </a>
 </p>

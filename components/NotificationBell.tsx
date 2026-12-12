@@ -50,8 +50,8 @@ function NotifIcon({ type }: { type?: string }) {
       return (
         <div style={{ width: 28, height: 28, borderRadius: 8, background: "#eef2ff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <path d="M8 2a5 5 0 015 5v2l1 2H2l1-2V7a5 5 0 015-5z" stroke="#4338ca" strokeWidth="1.3" strokeLinejoin="round"/>
-            <path d="M6.5 13a1.5 1.5 0 003 0" stroke="#4338ca" strokeWidth="1.3" strokeLinecap="round"/>
+            <path d="M8 2a5 5 0 015 5v2l1 2H2l1-2V7a5 5 0 015-5z" stroke="#1d6b55" strokeWidth="1.3" strokeLinejoin="round"/>
+            <path d="M6.5 13a1.5 1.5 0 003 0" stroke="#1d6b55" strokeWidth="1.3" strokeLinecap="round"/>
           </svg>
         </div>
       );

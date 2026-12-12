@@ -211,9 +211,9 @@ export default function CommitmentClient({
     if (s === "completed")
       return {
         label: "Completed",
-        bg: "#dbeafe",
-        color: "#1d4ed8",
-        dot: "#2563eb",
+        bg: "#d5ece3",
+        color: "#165647",
+        dot: "#1d6b55",
       };
 
     if (s === "withdrawn")

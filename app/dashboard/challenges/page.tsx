@@ -93,7 +93,7 @@ export default function MyChallengesPage() {
         </div>
         <Link
           href="/challenges/new"
-          style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "#2563eb", color: "#fff", fontWeight: 700, fontSize: 13, padding: "10px 18px", borderRadius: 10, textDecoration: "none" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "#1d6b55", color: "#fff", fontWeight: 700, fontSize: 13, padding: "10px 18px", borderRadius: 10, textDecoration: "none" }}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="#fff" strokeWidth="2" strokeLinecap="round"/></svg>
           Post a Challenge
@@ -105,7 +105,7 @@ export default function MyChallengesPage() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 12, marginBottom: 28 }}>
           {[
             { label: "Active",      val: active.length,                                     color: "#16a34a", bg: "#f0fdf4" },
-            { label: "Total submissions", val: challenges.reduce((s,c) => s+c.submission_count,0), color: "#2563eb", bg: "#eff6ff" },
+            { label: "Total submissions", val: challenges.reduce((s,c) => s+c.submission_count,0), color: "#1d6b55", bg: "#eef7f3" },
             { label: "Total views", val: challenges.reduce((s,c) => s+c.view_count,0),       color: "#7c3aed", bg: "#f5f3ff" },
           ].map(({ label, val, color, bg }) => (
             <div key={label} style={{ background: bg, borderRadius: 12, padding: "14px 16px", textAlign: "center" }}>
@@ -124,7 +124,7 @@ export default function MyChallengesPage() {
           <p style={{ fontSize: 13, color: "#6b7280", marginBottom: 20, maxWidth: 320, margin: "0 auto 20px" }}>
             Post your first challenge and find exactly who you need — based on real work, not CVs.
           </p>
-          <Link href="/challenges/new" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#2563eb", color: "#fff", fontWeight: 700, fontSize: 13, padding: "11px 20px", borderRadius: 10, textDecoration: "none" }}>
+          <Link href="/challenges/new" style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#1d6b55", color: "#fff", fontWeight: 700, fontSize: 13, padding: "11px 20px", borderRadius: 10, textDecoration: "none" }}>
             Post your first Challenge
           </Link>
         </div>
@@ -209,7 +209,7 @@ function ChallengeCard({ c }: { c: any }) {
         {c.status === "active" && (
           <>
             <Link href={`/challenges/${c.id}/submissions`}
-              style={{ fontSize: 12, fontWeight: 600, color: "#2563eb", background: "#eff6ff", padding: "6px 12px", borderRadius: 8, textDecoration: "none" }}>
+              style={{ fontSize: 12, fontWeight: 600, color: "#1d6b55", background: "#eef7f3", padding: "6px 12px", borderRadius: 8, textDecoration: "none" }}>
               View Submissions ({c.submission_count})
             </Link>
             <Link href={`/challenges/${c.id}`}

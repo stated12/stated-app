@@ -79,13 +79,13 @@ const TYPE_PLACEHOLDERS: Record<string, {
 };
 
 const ACCENT: Record<string, string> = {
-  hiring: "#2563eb", cofounder: "#7c3aed", partner: "#16a34a",
+  hiring: "#1d6b55", cofounder: "#7c3aed", partner: "#16a34a",
   consultant: "#0d9488", investor_signal: "#d97706",
   collaborator: "#e11d48", impact: "#475569", grant: "#9333ea",
 };
 
 const ACCENTBG: Record<string, string> = {
-  hiring: "#eff6ff", cofounder: "#f5f3ff", partner: "#f0fdf4",
+  hiring: "#eef7f3", cofounder: "#f5f3ff", partner: "#f0fdf4",
   consultant: "#f0fdfa", investor_signal: "#fffbeb",
   collaborator: "#fff1f2", impact: "#f8fafc", grant: "#faf5ff",
 };
@@ -254,7 +254,7 @@ export default function NewChallengePage() {
           }
         },
         prefill:  { name: posterName, email: "" },
-        theme:    { color: "#2563eb" },
+        theme:    { color: "#1d6b55" },
         modal:    { ondismiss: () => setSubmitting(false) },
       };
 
@@ -266,15 +266,15 @@ export default function NewChallengePage() {
     }
   }
 
-  const accent   = type ? ACCENT[type]   : "#2563eb";
-  const accentBg = type ? ACCENTBG[type] : "#eff6ff";
+  const accent   = type ? ACCENT[type]   : "#1d6b55";
+  const accentBg = type ? ACCENTBG[type] : "#eef7f3";
   const cfg      = type ? CHALLENGE_TYPES[type] : null;
   const price    = type ? CHALLENGE_PRICES[type as ChallengeType][plan] : 0;
 
   if (!accountReady) {
     return (
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#f9fafb" }}>
-        <div style={{ width: 36, height: 36, border: "3px solid #e5e7eb", borderTopColor: "#2563eb", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+        <div style={{ width: 36, height: 36, border: "3px solid #e5e7eb", borderTopColor: "#1d6b55", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
         <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
       </div>
     );
@@ -287,7 +287,7 @@ export default function NewChallengePage() {
       {/* Top bar */}
       <div style={{ background: "#fff", borderBottom: "1px solid #e5e7eb", padding: "14px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", position: "sticky", top: 0, zIndex: 50 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <div style={{ width: 28, height: 28, background: "#2563eb", borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, fontSize: 13 }}>✓</div>
+          <div style={{ width: 28, height: 28, background: "#1d6b55", borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700, fontSize: 13 }}>✓</div>
           <span style={{ fontWeight: 700, fontSize: 15, color: "#0f172a" }}>stated</span>
         </div>
         {/* Posting as badge */}
@@ -302,13 +302,13 @@ export default function NewChallengePage() {
           {STEPS.map((s, i) => (
             <div key={s} style={{ display: "flex", alignItems: "center", flex: i < STEPS.length - 1 ? 1 : "none" }}>
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
-                <div style={{ width: 26, height: 26, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, background: i < step ? "#2563eb" : i === step ? "#2563eb" : "#e5e7eb", color: i <= step ? "#fff" : "#9ca3af", transition: "all 0.2s" }}>
+                <div style={{ width: 26, height: 26, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700, background: i < step ? "#1d6b55" : i === step ? "#1d6b55" : "#e5e7eb", color: i <= step ? "#fff" : "#9ca3af", transition: "all 0.2s" }}>
                   {i < step ? "✓" : i + 1}
                 </div>
-                <span style={{ fontSize: 9, fontWeight: i === step ? 700 : 400, color: i === step ? "#2563eb" : "#9ca3af", whiteSpace: "nowrap" }}>{s}</span>
+                <span style={{ fontSize: 9, fontWeight: i === step ? 700 : 400, color: i === step ? "#1d6b55" : "#9ca3af", whiteSpace: "nowrap" }}>{s}</span>
               </div>
               {i < STEPS.length - 1 && (
-                <div style={{ flex: 1, height: 2, background: i < step ? "#2563eb" : "#e5e7eb", margin: "0 4px", marginBottom: 14, transition: "all 0.2s" }} />
+                <div style={{ flex: 1, height: 2, background: i < step ? "#1d6b55" : "#e5e7eb", margin: "0 4px", marginBottom: 14, transition: "all 0.2s" }} />
               )}
             </div>
           ))}
@@ -488,7 +488,7 @@ export default function NewChallengePage() {
                         <button
                           key={opt}
                           onClick={() => set(opt)}
-                          style={{ padding: "4px 8px", borderRadius: 6, border: `1.5px solid ${val === opt ? (opt === "required" ? "#ef4444" : opt === "optional" ? "#2563eb" : "#e5e7eb") : "#e5e7eb"}`, background: val === opt ? (opt === "required" ? "#fef2f2" : opt === "optional" ? "#eff6ff" : "#f9fafb") : "#fff", color: val === opt ? (opt === "required" ? "#dc2626" : opt === "optional" ? "#2563eb" : "#6b7280") : "#9ca3af", fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textTransform: "capitalize" }}
+                          style={{ padding: "4px 8px", borderRadius: 6, border: `1.5px solid ${val === opt ? (opt === "required" ? "#ef4444" : opt === "optional" ? "#1d6b55" : "#e5e7eb") : "#e5e7eb"}`, background: val === opt ? (opt === "required" ? "#fef2f2" : opt === "optional" ? "#eef7f3" : "#f9fafb") : "#fff", color: val === opt ? (opt === "required" ? "#dc2626" : opt === "optional" ? "#1d6b55" : "#6b7280") : "#9ca3af", fontSize: 10, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", textTransform: "capitalize" }}
                         >
                           {opt}
                         </button>
@@ -519,20 +519,20 @@ export default function NewChallengePage() {
                   <button
                     key={p}
                     onClick={() => setPlan(p)}
-                    style={{ textAlign: "left", background: selected ? "#eff6ff" : "#fff", border: `2px solid ${selected ? "#2563eb" : "#e5e7eb"}`, borderRadius: 14, padding: "16px", cursor: "pointer", fontFamily: "inherit", position: "relative", display: "flex", alignItems: "center", gap: 14 }}
+                    style={{ textAlign: "left", background: selected ? "#eef7f3" : "#fff", border: `2px solid ${selected ? "#1d6b55" : "#e5e7eb"}`, borderRadius: 14, padding: "16px", cursor: "pointer", fontFamily: "inherit", position: "relative", display: "flex", alignItems: "center", gap: 14 }}
                   >
                     {pl.badge && (
-                      <div style={{ position: "absolute", top: -9, right: 14, background: "#2563eb", color: "#fff", fontSize: 9, fontWeight: 700, padding: "2px 8px", borderRadius: 20 }}>
+                      <div style={{ position: "absolute", top: -9, right: 14, background: "#1d6b55", color: "#fff", fontSize: 9, fontWeight: 700, padding: "2px 8px", borderRadius: 20 }}>
                         {pl.badge}
                       </div>
                     )}
                     {/* Radio */}
-                    <div style={{ width: 18, height: 18, borderRadius: "50%", border: `2px solid ${selected ? "#2563eb" : "#d1d5db"}`, background: selected ? "#2563eb" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    <div style={{ width: 18, height: 18, borderRadius: "50%", border: `2px solid ${selected ? "#1d6b55" : "#d1d5db"}`, background: selected ? "#1d6b55" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                       {selected && <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#fff" }} />}
                     </div>
                     <div style={{ flex: 1 }}>
                       <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 6 }}>
-                        <span style={{ fontSize: 20, fontWeight: 800, color: selected ? "#2563eb" : "#0f172a" }}>Rs.{pPrice.toLocaleString("en-IN")}</span>
+                        <span style={{ fontSize: 20, fontWeight: 800, color: selected ? "#1d6b55" : "#0f172a" }}>Rs.{pPrice.toLocaleString("en-IN")}</span>
                         <span style={{ fontSize: 13, fontWeight: 600, color: "#374151" }}>{pl.label}</span>
                       </div>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -572,7 +572,7 @@ export default function NewChallengePage() {
                 <div style={{ height: 1, background: "#e5e7eb", margin: "4px 0" }} />
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 16, fontWeight: 800 }}>
                   <span>Total</span>
-                  <span style={{ color: "#2563eb" }}>Rs.{price.toLocaleString("en-IN")}</span>
+                  <span style={{ color: "#1d6b55" }}>Rs.{price.toLocaleString("en-IN")}</span>
                 </div>
                 <div style={{ fontSize: 11, color: "#9ca3af" }}>Inclusive of GST. Powered by Razorpay.</div>
               </div>
@@ -587,7 +587,7 @@ export default function NewChallengePage() {
             <button
               onClick={handlePayment}
               disabled={submitting}
-              style={{ width: "100%", background: submitting ? "#93c5fd" : "#2563eb", color: "#fff", border: "none", borderRadius: 12, padding: "16px", fontSize: 15, fontWeight: 700, cursor: submitting ? "not-allowed" : "pointer", fontFamily: "inherit" }}
+              style={{ width: "100%", background: submitting ? "#7cc0a8" : "#1d6b55", color: "#fff", border: "none", borderRadius: 12, padding: "16px", fontSize: 15, fontWeight: 700, cursor: submitting ? "not-allowed" : "pointer", fontFamily: "inherit" }}
             >
               {submitting ? "Processing..." : `Pay Rs.${price.toLocaleString("en-IN")} and Publish`}
             </button>
@@ -610,7 +610,7 @@ export default function NewChallengePage() {
           <button
             onClick={() => setStep(s => s + 1)}
             disabled={!canProceed()}
-            style={{ flex: 1, padding: "12px 20px", border: "none", borderRadius: 10, background: canProceed() ? "#2563eb" : "#e5e7eb", color: canProceed() ? "#fff" : "#9ca3af", fontSize: 13, fontWeight: 700, cursor: canProceed() ? "pointer" : "not-allowed", fontFamily: "inherit" }}
+            style={{ flex: 1, padding: "12px 20px", border: "none", borderRadius: 10, background: canProceed() ? "#1d6b55" : "#e5e7eb", color: canProceed() ? "#fff" : "#9ca3af", fontSize: 13, fontWeight: 700, cursor: canProceed() ? "pointer" : "not-allowed", fontFamily: "inherit" }}
           >
             {step === 2 ? "Choose plan and pay" : "Continue"}
           </button>

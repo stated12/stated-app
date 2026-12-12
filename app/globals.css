@@ -1,7 +1,7 @@
 /* =========================
    Google Fonts (MUST be first)
 ========================= */
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 
 /* =========================
@@ -14,32 +14,57 @@
    Theme Variables
 ========================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf8f3;   /* warm ivory */
+  --foreground: #1a1812;   /* ink */
 
   /* Fonts */
-  --font-body: 'DM Sans', sans-serif;
-  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
-  /* Tailwind font mapping */
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
 }
 
-
-/* =========================
-   Dark Mode
-========================= */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Brand palette: "Banyan". Deep forest green as the primary, saffron as the accent, warm neutrals.
+   Redefining Tailwind's blue/indigo/gray steps re-themes every existing page at once. */
+@theme {
+  --color-blue-50:  #eef7f3;
+  --color-blue-100: #d5ece3;
+  --color-blue-200: #abd8c8;
+  --color-blue-300: #7cc0a8;
+  --color-blue-400: #4aa285;
+  --color-blue-500: #2a8269;
+  --color-blue-600: #1d6b55;
+  --color-blue-700: #165647;
+  --color-blue-800: #124338;
+  --color-blue-900: #0d322a;
+  --color-blue-950: #08201a;
+  --color-indigo-50:  #eef7f3;
+  --color-indigo-100: #d5ece3;
+  --color-indigo-200: #abd8c8;
+  --color-indigo-300: #7cc0a8;
+  --color-indigo-400: #4aa285;
+  --color-indigo-500: #2a8269;
+  --color-indigo-600: #1d6b55;
+  --color-indigo-700: #165647;
+  --color-indigo-800: #124338;
+  --color-indigo-900: #0d322a;
+  --color-gray-50:  #faf8f4;
+  --color-gray-100: #f3efe8;
+  --color-gray-200: #e8e2d6;
+  --color-gray-300: #d6cebd;
+  --color-gray-400: #a69e8e;
+  --color-gray-500: #7a7263;
+  --color-gray-600: #5c5547;
+  --color-gray-700: #433e33;
+  --color-gray-800: #2b2822;
+  --color-gray-900: #1a1812;
+  --color-amber-600: #c47a12;
+  --color-amber-700: #a5640c;
 }
 
 
@@ -60,6 +85,7 @@ body {
 ========================= */
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.015em;
 }
 
 
@@ -100,7 +126,7 @@ body {
    Hero Background Pattern
 ========================= */
 .hero-dots {
-  background-image: radial-gradient(circle, #bfdbfe 1.5px, transparent 1.5px);
+  background-image: radial-gradient(circle, #abd8c8 1.5px, transparent 1.5px);
   background-size: 30px 30px;
   mask-image: radial-gradient(
     ellipse 90% 70% at 50% 0%,
@@ -113,8 +139,8 @@ body {
    Makeover polish (Dec 2026)
 ========================= */
 html { scroll-behavior: smooth; }
-::selection { background: #dbeafe; color: #1e3a8a; }
-:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 6px; }
+::selection { background: #d5ece3; color: #1e3a8a; }
+:focus-visible { outline: 2px solid #1d6b55; outline-offset: 2px; border-radius: 6px; }
 h1, h2, h3 { text-wrap: balance; }
 img { image-rendering: auto; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

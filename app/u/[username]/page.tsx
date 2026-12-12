@@ -155,7 +155,7 @@ export default async function UserPage({
     n >= 1000 ? `${(n / 1000).toFixed(1)}K` : n.toString();
 
   const steps = [
-    { dot: "#60a5fa", glow: "rgba(96,165,250,0.8)", label: "Commit", color: "rgba(96,165,250,0.9)" },
+    { dot: "#4aa285", glow: "rgba(96,165,250,0.8)", label: "Commit", color: "rgba(96,165,250,0.9)" },
     { dot: "#a78bfa", glow: "rgba(167,139,250,0.8)", label: "Track",  color: "rgba(167,139,250,0.9)" },
     { dot: "#34d399", glow: "rgba(52,211,153,0.8)",  label: "Achieve",color: "rgba(52,211,153,0.9)"  },
   ];

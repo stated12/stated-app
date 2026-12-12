@@ -24,3 +24,9 @@ Challenge flow fixes
 Visual
 - Portraits are circles, so cards now show them as circles (they were cropped to half circles). Homepage, Explore and Principles index.
 - Homepage uses the shared header; the older duplicate Principles block was replaced by the new strip (latest first, with Bhavana).
+
+## Round 3: new look
+- New palette "Banyan": warm ivory background, deep forest green, saffron accent, warm greys. Serif headings (Fraunces), Inter body. Done once in `app/globals.css` by redefining the blue/indigo/gray steps, so every existing page changes together. Hard-coded blues in a few files were swapped too. The dark-mode override (which made light pages unreadable on dark-mode phones) was removed.
+- One site header on every page (Home, Explore, Challenges, Principles, Books, Business; Dashboard when signed in), with a mobile menu that includes Home. Hidden on login, signup, dashboard and admin.
+- Homepage rewritten: hero with featured principle, principles, how it works, challenges, live commitments, books, business series, why Stated, final call to action.
+- Commitments feed no longer empties itself: it keeps what it has on a failed reload, retries once, and shows a Try again button.

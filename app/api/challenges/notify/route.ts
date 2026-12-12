@@ -34,7 +34,7 @@ function challengeCreatedEmail(params: {
     <table width="580" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;max-width:580px;">
       <tr><td style="padding:24px 32px;border-bottom:1px solid #f3f4f6;">
         <div style="display:inline-flex;align-items:center;gap:8px;">
-          <div style="width:28px;height:28px;background:#2563eb;border-radius:7px;display:inline-block;text-align:center;line-height:28px;color:white;font-weight:700;font-size:13px;">✓</div>
+          <div style="width:28px;height:28px;background:#1d6b55;border-radius:7px;display:inline-block;text-align:center;line-height:28px;color:white;font-weight:700;font-size:13px;">✓</div>
           <span style="font-size:16px;font-weight:700;color:#111827;margin-left:8px;">stated</span>
         </div>
       </td></tr>
@@ -48,7 +48,7 @@ function challengeCreatedEmail(params: {
           <div style="font-size:12px;color:#6b7280;">Plan: <strong>${plan.toUpperCase()}</strong> &nbsp;|&nbsp; Active until: <strong>${expiry}</strong></div>
         </div>
         <table width="100%"><tr><td align="center">
-          <a href="${url}" style="display:inline-block;background:#2563eb;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;margin-right:8px;">View public page</a>
+          <a href="${url}" style="display:inline-block;background:#1d6b55;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;margin-right:8px;">View public page</a>
           <a href="${submissionsUrl}" style="display:inline-block;background:#f8fafc;color:#374151;font-size:14px;font-weight:500;padding:13px 28px;border-radius:10px;text-decoration:none;border:1px solid #e5e7eb;">Submissions dashboard</a>
         </td></tr></table>
         <p style="font-size:12px;color:#9ca3af;margin-top:20px;line-height:1.6;">Share your challenge link to attract more responses. The more you share, the better the applicants.</p>
@@ -83,20 +83,20 @@ function submissionReceivedEmail(params: {
     <table width="580" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;max-width:580px;">
       <tr><td style="padding:24px 32px;border-bottom:1px solid #f3f4f6;">
         <div style="display:inline-flex;align-items:center;gap:8px;">
-          <div style="width:28px;height:28px;background:#2563eb;border-radius:7px;display:inline-block;text-align:center;line-height:28px;color:white;font-weight:700;font-size:13px;">✓</div>
+          <div style="width:28px;height:28px;background:#1d6b55;border-radius:7px;display:inline-block;text-align:center;line-height:28px;color:white;font-weight:700;font-size:13px;">✓</div>
           <span style="font-size:16px;font-weight:700;color:#111827;margin-left:8px;">stated</span>
         </div>
       </td></tr>
       <tr><td style="padding:32px;">
-        <div style="width:48px;height:48px;background:#eff6ff;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;">📥</div>
+        <div style="width:48px;height:48px;background:#eef7f3;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;">📥</div>
         <h2 style="margin:0 0 8px;font-size:20px;font-weight:700;color:#0f172a;">New submission received</h2>
         <p style="margin:0 0 20px;font-size:14px;color:#6b7280;line-height:1.6;">Hi ${posterName}, <strong>${submitterName}</strong> just submitted a response to your challenge.</p>
-        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
+        <div style="background:#eef7f3;border:1px solid #abd8c8;border-radius:10px;padding:16px 20px;margin-bottom:24px;">
           <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:4px;">${challengeTitle}</div>
-          <div style="font-size:12px;color:#2563eb;font-weight:600;">${submissionCount} total submission${submissionCount !== 1 ? "s" : ""} so far</div>
+          <div style="font-size:12px;color:#1d6b55;font-weight:600;">${submissionCount} total submission${submissionCount !== 1 ? "s" : ""} so far</div>
         </div>
         <table width="100%"><tr><td align="center">
-          <a href="${url}" style="display:inline-block;background:#2563eb;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;">Review submission</a>
+          <a href="${url}" style="display:inline-block;background:#1d6b55;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;">Review submission</a>
         </td></tr></table>
       </td></tr>
       <tr><td style="padding:16px 32px;background:#f8fafc;border-top:1px solid #f3f4f6;">
@@ -130,7 +130,7 @@ function expiryReminderEmail(params: {
     <table width="580" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;max-width:580px;">
       <tr><td style="padding:24px 32px;border-bottom:1px solid #f3f4f6;">
         <div style="display:inline-flex;align-items:center;gap:8px;">
-          <div style="width:28px;height:28px;background:#2563eb;border-radius:7px;display:inline-block;text-align:center;line-height:28px;color:white;font-weight:700;font-size:13px;">✓</div>
+          <div style="width:28px;height:28px;background:#1d6b55;border-radius:7px;display:inline-block;text-align:center;line-height:28px;color:white;font-weight:700;font-size:13px;">✓</div>
           <span style="font-size:16px;font-weight:700;color:#111827;margin-left:8px;">stated</span>
         </div>
       </td></tr>
@@ -144,7 +144,7 @@ function expiryReminderEmail(params: {
         </div>
         <p style="font-size:13px;color:#374151;margin:0 0 20px;line-height:1.6;">Share your challenge now to attract more responses before it closes.</p>
         <table width="100%"><tr><td align="center">
-          <a href="${url}" style="display:inline-block;background:#2563eb;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;margin-right:8px;">Review submissions</a>
+          <a href="${url}" style="display:inline-block;background:#1d6b55;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;margin-right:8px;">Review submissions</a>
           <a href="${publicUrl}" style="display:inline-block;background:#f8fafc;color:#374151;font-size:14px;font-weight:500;padding:13px 28px;border-radius:10px;text-decoration:none;border:1px solid #e5e7eb;">Share challenge</a>
         </td></tr></table>
       </td></tr>
@@ -177,7 +177,7 @@ function submissionConfirmationEmail(params: {
     <table width="580" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;max-width:580px;">
       <tr><td style="padding:24px 32px;border-bottom:1px solid #f3f4f6;">
         <div style="display:inline-flex;align-items:center;gap:8px;">
-          <div style="width:28px;height:28px;background:#2563eb;border-radius:7px;display:inline-block;text-align:center;line-height:28px;color:white;font-weight:700;font-size:13px;">✓</div>
+          <div style="width:28px;height:28px;background:#1d6b55;border-radius:7px;display:inline-block;text-align:center;line-height:28px;color:white;font-weight:700;font-size:13px;">✓</div>
           <span style="font-size:16px;font-weight:700;color:#111827;margin-left:8px;">stated</span>
         </div>
       </td></tr>
@@ -191,7 +191,7 @@ function submissionConfirmationEmail(params: {
         </div>
         <p style="font-size:13px;color:#374151;margin:0 0 20px;line-height:1.6;">In the meantime, keep building your public record on Stated. Every commitment you keep strengthens your credibility score.</p>
         <table width="100%"><tr><td align="center">
-          <a href="${url}" style="display:inline-block;background:#2563eb;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;">View the challenge</a>
+          <a href="${url}" style="display:inline-block;background:#1d6b55;color:#fff;font-size:14px;font-weight:600;padding:13px 28px;border-radius:10px;text-decoration:none;">View the challenge</a>
         </td></tr></table>
       </td></tr>
       <tr><td style="padding:16px 32px;background:#f8fafc;border-top:1px solid #f3f4f6;">

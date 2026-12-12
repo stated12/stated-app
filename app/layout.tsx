@@ -1,6 +1,7 @@
 import InstallPrompt from "@/components/InstallPrompt";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import GlobalFooter from "@/components/GlobalFooter";
+import SiteHeader from "@/components/SiteHeader";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: "Stated",
   description: "Make commitments. Stay accountable. Build trust publicly.",
   manifest: "/manifest.json",
-  themeColor: "#1E4ED8",
+  themeColor: "#124338",
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -38,7 +39,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen bg-white`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}>
+        <SiteHeader />
         <main className="flex-1">
           {children}
         </main>

@@ -60,27 +60,37 @@ export default function CommitmentFeed({
     "Marketing", "Sales", "Operations", "Product", "Strategic", "Announcement", "Other",
   ];
 
-  useEffect(() => { resetFeed(); }, [activeTab, category]);
+  const [status, setStatus] = useState<"loading" | "ok" | "error">("loading");
+  const [reqId, setReqId] = useState(0);
 
-  function resetFeed() {
-    setItems([]);
-    setCursor(null);
-    setHasMore(true);
-    loadInitial();
-  }
-
-  async function loadInitial() {
-    const query = new URLSearchParams();
-    query.append("type", activeTab);
-    if (category) query.append("category", category);
-    const res = await fetch(`${endpoint}?${query.toString()}`);
-    if (!res.ok) return;
-    const data = await res.json();
-    const safeData = Array.isArray(data) ? data : [];
-    setItems(safeData);
-    setCursor(safeData.length ? safeData[safeData.length - 1].created_at : null);
-    setHasMore(safeData.length > 0);
-  }
+  // Load (or reload) the first page. Never wipes what is already on screen when a reload fails.
+  useEffect(() => {
+    let cancelled = false;
+    async function load(attempt: number) {
+      const query = new URLSearchParams();
+      query.append("type", activeTab);
+      if (category) query.append("category", category);
+      const joiner = endpoint.includes("?") ? "&" : "?";
+      try {
+        const res = await fetch(`${endpoint}${joiner}${query.toString()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("bad status " + res.status);
+        const data = await res.json();
+        if (cancelled) return;
+        const safeData: FeedItem[] = Array.isArray(data) ? data : [];
+        setItems(safeData);
+        setCursor(safeData.length ? safeData[safeData.length - 1].created_at : null);
+        setHasMore(safeData.length > 0);
+        setStatus("ok");
+      } catch {
+        if (cancelled) return;
+        if (attempt < 1) { setTimeout(() => { if (!cancelled) load(attempt + 1); }, 1200); return; }
+        setStatus((prev) => (prev === "ok" ? "ok" : "error"));
+      }
+    }
+    setStatus((prev) => (prev === "ok" ? "ok" : "loading"));
+    load(0);
+    return () => { cancelled = true; };
+  }, [activeTab, category, endpoint, reqId]);
 
   async function loadMore() {
     if (!cursor || !hasMore) return;
@@ -102,16 +112,16 @@ export default function CommitmentFeed({
   const tabStyle = (tab: string): React.CSSProperties => ({
     padding: "6px 16px", borderRadius: 20, fontSize: 12, fontWeight: 600,
     cursor: "pointer", whiteSpace: "nowrap",
-    background: activeTab === tab ? "#4338ca" : "#fff",
+    background: activeTab === tab ? "#1d6b55" : "#fff",
     color: activeTab === tab ? "#fff" : "#6b7280",
     boxShadow: activeTab === tab ? "0 2px 8px rgba(67,56,202,0.25)" : "none",
-    border: activeTab === tab ? "1px solid transparent" : "1px solid #e8eaf2",
+    border: activeTab === tab ? "1px solid transparent" : "1px solid #e8e2d6",
   });
 
   // Apply limit only for display — does not affect fetching
   const displayItems = limit ? items.slice(0, limit) : items;
   // Never show load more on homepage (when limit is set)
-  const showLoadMore = !limit && hasMore;
+  const showLoadMore = !limit && hasMore && items.length > 0;
 
   return (
     <div style={{ maxWidth: 768, margin: "0 auto" }}>
@@ -126,13 +136,30 @@ export default function CommitmentFeed({
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            style={{ width: "100%", border: "1px solid #e8eaf2", borderRadius: 10, padding: "9px 14px", fontSize: 13, color: category ? "#0f0c29" : "#9ca3af", background: "#fff", outline: "none", fontFamily: "inherit" }}
+            style={{ width: "100%", border: "1px solid #e8e2d6", borderRadius: 10, padding: "9px 14px", fontSize: 13, color: category ? "#1a1812" : "#9ca3af", background: "#fff", outline: "none", fontFamily: "inherit" }}
           >
             {categories.map((cat) => (
               <option key={cat} value={cat}>{cat || "All Categories"}</option>
             ))}
           </select>
         </div>
+      )}
+
+      {status === "loading" && items.length === 0 && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {[0, 1, 2].map((i) => (
+            <div key={i} style={{ height: 92, borderRadius: 14, background: "#f3efe8", opacity: 0.7 }} />
+          ))}
+        </div>
+      )}
+      {status === "error" && items.length === 0 && (
+        <div style={{ textAlign: "center", padding: "28px 16px", border: "1px dashed #d6cebd", borderRadius: 14, background: "#fff" }}>
+          <p style={{ fontSize: 14, color: "#5c5547", marginBottom: 12 }}>We could not load commitments just now.</p>
+          <button onClick={() => { setStatus("loading"); setReqId((n) => n + 1); }} style={{ background: "#124338", color: "#fff", border: 0, borderRadius: 20, padding: "9px 22px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Try again</button>
+        </div>
+      )}
+      {status === "ok" && items.length === 0 && (
+        <div style={{ textAlign: "center", padding: "28px 16px", border: "1px dashed #d6cebd", borderRadius: 14, background: "#fff", fontSize: 14, color: "#5c5547" }}>No commitments here yet.</div>
       )}
 
       {/* FEED ITEMS */}
@@ -152,13 +179,13 @@ export default function CommitmentFeed({
           if (c.type === "update") {
             return (
               <Link key={c.id} href={commitmentLink} style={{ textDecoration: "none" }}>
-                <div style={{ background: "#f8f9fc", border: "1px solid #f0f1f6", borderRadius: 14, padding: "12px 14px" }}>
+                <div style={{ background: "#faf8f4", border: "1px solid #f3efe8", borderRadius: 14, padding: "12px 14px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 5, marginBottom: 8 }}>
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                      <path d="M2 8.5V5a4 4 0 018 0v3.5" stroke="#4338ca" strokeWidth="1.2" strokeLinecap="round"/>
-                      <path d="M0 8.5h12" stroke="#4338ca" strokeWidth="1.2" strokeLinecap="round"/>
+                      <path d="M2 8.5V5a4 4 0 018 0v3.5" stroke="#1d6b55" strokeWidth="1.2" strokeLinecap="round"/>
+                      <path d="M0 8.5h12" stroke="#1d6b55" strokeWidth="1.2" strokeLinecap="round"/>
                     </svg>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: "#4338ca" }}>Update</span>
+                    <span style={{ fontSize: 10, fontWeight: 700, color: "#1d6b55" }}>Update</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
                     <img src={avatar} style={{ width: 28, height: 28, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }} />
@@ -178,8 +205,8 @@ export default function CommitmentFeed({
           // COMMITMENT CARD
           return (
             <Link key={c.id} href={commitmentLink} style={{ textDecoration: "none" }}>
-              <div style={{ background: "#fff", borderRadius: 14, overflow: "hidden", border: "1px solid #f0f1f6", boxShadow: "0 1px 8px rgba(0,0,0,0.04)" }}>
-                <div style={{ height: 3, background: "linear-gradient(90deg,#4338ca,#818cf8)" }} />
+              <div style={{ background: "#fff", borderRadius: 14, overflow: "hidden", border: "1px solid #f3efe8", boxShadow: "0 1px 8px rgba(0,0,0,0.04)" }}>
+                <div style={{ height: 3, background: "linear-gradient(90deg,#1d6b55,#818cf8)" }} />
                 <div style={{ padding: "12px 14px 10px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                     <Link href={profileLink} onClick={(e) => e.stopPropagation()}>
@@ -187,20 +214,20 @@ export default function CommitmentFeed({
                     </Link>
                     <div style={{ flex: 1 }}>
                       <Link href={profileLink} onClick={(e) => e.stopPropagation()} style={{ textDecoration: "none" }}>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: "#0f0c29" }}>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: "#1a1812" }}>
                           {identity.display_name || identity.username}
                         </div>
                       </Link>
                       <div style={{ fontSize: 10, color: "#9ca3af" }}>@{identity.username} · {timeAgo(c.created_at)}</div>
                     </div>
                     {c.category && (
-                      <div style={{ fontSize: 9, fontWeight: 600, color: "#4338ca", background: "#eef2ff", padding: "2px 8px", borderRadius: 20, flexShrink: 0 }}>
+                      <div style={{ fontSize: 9, fontWeight: 600, color: "#1d6b55", background: "#eef2ff", padding: "2px 8px", borderRadius: 20, flexShrink: 0 }}>
                         {c.category}
                       </div>
                     )}
                   </div>
 
-                  <div style={{ fontSize: 13, fontWeight: 600, color: "#0f0c29", lineHeight: 1.5, marginBottom: 10 }}>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: "#1a1812", lineHeight: 1.5, marginBottom: 10 }}>
                     {c.text}
                   </div>
 
@@ -236,7 +263,7 @@ export default function CommitmentFeed({
           <button
             onClick={loadMore}
             disabled={loading}
-            style={{ background: loading ? "#f3f4f6" : "#fff", border: "1px solid #e8eaf2", borderRadius: 22, padding: "9px 28px", fontSize: 12, fontWeight: 600, color: loading ? "#9ca3af" : "#4338ca", cursor: loading ? "not-allowed" : "pointer", fontFamily: "inherit" }}
+            style={{ background: loading ? "#f3f4f6" : "#fff", border: "1px solid #e8e2d6", borderRadius: 22, padding: "9px 28px", fontSize: 12, fontWeight: 600, color: loading ? "#9ca3af" : "#1d6b55", cursor: loading ? "not-allowed" : "pointer", fontFamily: "inherit" }}
           >
             {loading ? "Loading..." : "View more commitments"}
           </button>

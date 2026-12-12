@@ -5,7 +5,6 @@ import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import Image from "next/image";
 import CommitmentFeed from "@/components/CommitmentFeed";
-import SiteHeader from "@/components/SiteHeader";
 import { LATEST_PRINCIPLES } from "@/lib/principles/latest";
 
 type Profile = {
@@ -115,9 +114,7 @@ export default function ExplorePage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <SiteHeader active="/explore" />
-
-      <section className="border-b border-gray-200" style={{ background: "linear-gradient(180deg,#eef5ff 0%,#f9fafb 100%)" }}>
+      <section className="border-b border-gray-200" style={{ background: "linear-gradient(180deg,#f1ece0 0%,#fbf8f3 100%)" }}>
         <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">Explore Stated</h1>
           <p className="mt-3 max-w-2xl text-gray-600">Public commitments, the people keeping them, and the principles they stand for. Free to browse, no signup needed.</p>
